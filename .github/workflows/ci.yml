@@ -255,7 +255,7 @@ jobs:
 
   build-ios:
     name: Build iOS
-    runs-on: macos-latest
+    runs-on: macarm-macos-26
     needs: analyze
     steps:
       - uses: actions/checkout@v7
