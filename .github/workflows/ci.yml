@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch: {}
   push:
     branches: [main]
   pull_request:
@@ -24,7 +25,7 @@ env:
 jobs:
   analyze:
     name: Analyze & Format
-    runs-on: ubuntu-latest
+    runs-on: "t5host-58f5d8043aac977c1481-1"
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
@@ -80,7 +81,7 @@ jobs:
 
   test-rust:
     name: Tests (rust-core)
-    runs-on: ubuntu-latest
+    runs-on: "t5host-58f5d8043aac977c1481-parked"
     steps:
       - uses: actions/checkout@v7
       - name: Setup Rust
@@ -93,7 +94,7 @@ jobs:
 
   test:
     name: Tests (${{ matrix.package }})
-    runs-on: ubuntu-latest
+    runs-on: "t5host-58f5d8043aac977c1481-parked"
     needs: analyze
     strategy:
       fail-fast: false
@@ -162,7 +163,7 @@ jobs:
 
   build-android:
     name: Build Android
-    runs-on: ubuntu-latest
+    runs-on: "t5host-58f5d8043aac977c1481-parked"
     needs: analyze
     steps:
       - uses: actions/checkout@v7
@@ -255,7 +256,7 @@ jobs:
 
   build-ios:
     name: Build iOS
-    runs-on: macos-latest
+    runs-on: "t5host-58f5d8043aac977c1481-0"
     needs: analyze
     steps:
       - uses: actions/checkout@v7
@@ -389,7 +390,7 @@ jobs:
 
   build-web:
     name: Build Web
-    runs-on: ubuntu-latest
+    runs-on: "t5host-58f5d8043aac977c1481-parked"
     needs: analyze
     steps:
       - uses: actions/checkout@v7
@@ -430,7 +431,7 @@ jobs:
 
   coverage:
     name: Coverage Report
-    runs-on: ubuntu-latest
+    runs-on: "t5host-58f5d8043aac977c1481-parked"
     needs: test
     steps:
       - uses: actions/checkout@v7
@@ -477,7 +478,7 @@ jobs:
 
   validate:
     name: Validate Monorepo
-    runs-on: ubuntu-latest
+    runs-on: "t5host-58f5d8043aac977c1481-parked"
     needs: analyze
     steps:
       - uses: actions/checkout@v7
